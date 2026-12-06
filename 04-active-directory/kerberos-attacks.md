@@ -42,6 +42,31 @@ impacket-GetUserSPNs '<domain>/<user>:<password>' -dc-ip '<dc-ip>' -request
 hashcat -m 13100 -D 1 hash.txt /usr/share/wordlists/rockyou.txt
 ```
 
+### Kerberoasting без доменных кредов (`-no-preauth`)
+Отдельная техника (она же "Targeted Kerberoasting" / "AS-requested STs",
+описана Semperis, реализована в Impacket как `GetUserSPNs.py -no-preauth`,
+PR #1413) — **не путать с AS-REP Roasting выше**, хотя обе опираются на
+отключённую Kerberos pre-authentication. Нужен **хотя бы один** известный
+юзернейм с `DONT_REQ_PREAUTH` (найден, например, через BloodHound/
+ldapsearch) — через него запрашивается не TGT (как в AS-REP Roasting), а
+**TGS** для остальных юзеров/SPN из `-usersfile`, не предоставляя пароль/
+хэш самому атакующему.
+```bash
+impacket-GetUserSPNs -no-preauth "<no-preauth-user>" -usersfile users.txt \
+  -dc-ip <dc-ip> "<domain>/"
+```
+`-no-preauth <user>` — имя того самого известного no-preauth юзера (не
+цель атаки, а "пропуск" для авторизации запроса). Тулза именно
+`GetUserSPNs` (Kerberoasting), а не `GetNPUsers` (AS-REP Roasting) — у
+последнего такого флага нет. `<domain>/` — со слешем в конце, без имени
+пользователя после него.
+
+Результат — хэш в формате `$krb5tgs$23$...` (TGS, не AS-REP!), кракинг —
+тем же режимом, что и обычный Kerberoasting:
+```bash
+hashcat -m 13100 -D 1 hash.txt /usr/share/wordlists/rockyou.txt
+```
+
 ## Password spray после получения первого пароля
 Один подобранный пароль часто подходит нескольким аккаунтам (пароль по
 умолчанию/политика "смени после первого входа"):
