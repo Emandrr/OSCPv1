@@ -5,7 +5,23 @@
 Ledger, Reset, VulnNet Roasted, Proxy, Dreaming, EasyPeasy, MrRobot,
 SimpleCTF, Root Me, Blueprint, Brooklyn 99, Anthem и др.).
 
-Структура повторяет типичный kill chain пентеста:
+## Методологии пентеста
+
+Общепринятые фреймворки, на которые стоит ссылаться при планировании
+теста/отчёте:
+
+- **OSSTMM** (Open Source Security Testing Methodology Manual) — научный,
+  метрико-ориентированный подход к тестированию безопасности.
+- **WSTG** (Web Security Testing Guide, OWASP) — основной фреймворк для
+  оценки веб-приложений.
+- **NIST SP 800-115** — техническое руководство по тестированию
+  безопасности и оценке (US government).
+- **PTES** (Penetration Testing Execution Standard) — практический,
+  пофазовый стандарт, близкий к тому, как реально проводятся engagement'ы.
+- **ISSAF** (Information Systems Security Assessment Framework) —
+  исторически влиятельная методология с детальной 9-шаговой моделью оценки.
+
+Структура этого cheatsheet повторяет типичный kill chain пентеста:
 
 1. [Recon & Enumeration](01-recon/) — сканирование портов, веб-энум, SMB-энум,
    прочие сервисы

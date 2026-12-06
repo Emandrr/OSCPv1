@@ -37,6 +37,15 @@ john hash.txt --wordlist=/usr/share/wordlists/rockyou.txt
 john --format=netntlmv2 hash.txt --wordlist=rockyou.txt
 ```
 
+## PGP/GPG-ключ с паролем
+```bash
+gpg2john tryhackme.asc > pgp_hash.txt
+john --wordlist=/usr/share/wordlists/rockyou.txt pgp_hash.txt
+```
+`gpg2john` конвертирует приватный PGP-ключ (`.asc`/`.gpg`) в формат,
+который понимает John — актуально, когда найден зашифрованный приватный
+ключ и нужно подобрать passphrase к нему.
+
 ## KeePass bruteforce
 ```bash
 python3 -m venv venv

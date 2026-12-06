@@ -21,6 +21,8 @@ ffuf -u http://FUZZ.<domain> \
 ```bash
 dig any <domain> @<dns-server>
 dig axfr <domain> @<dns-server>          # проверка на zone transfer
+dig @<dns-server> <domain> TXT           # TXT-записи — иногда содержат
+                                          # SPF/подсказки/флаги для CTF
 dnsenum <domain>
 ```
 Пассивная разведка поддоменов (сертификаты, публичные записи):
