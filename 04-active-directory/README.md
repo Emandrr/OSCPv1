@@ -4,6 +4,7 @@
 - [Delegation & RBCD](delegation-rbcd.md)
 - [ADCS (certipy, ESC1)](adcs-esc1.md)
 - [Lateral movement](lateral-movement.md)
+- [Именованные уязвимости (NoPac/PetitPotam/PrintNightmare)](named-vulns.md)
 
 Базовая энумерация (гостевые сессии, RID brute, LDAP, BloodHound) — в
 [01-recon/smb-enum.md](../01-recon/smb-enum.md).

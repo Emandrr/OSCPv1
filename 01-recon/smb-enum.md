@@ -28,6 +28,25 @@ nxc smb <target> -u users_domain.txt -p '<password>' --continue-on-success
 nxc smb <target> -u '<user>' -p '<password>' --shares
 ```
 
+## enum4linux
+```bash
+enum4linux -a <target>
+```
+`-a` — «всё сразу»: юзеры, шары, политика паролей, группы, ОС-инфо, RID
+cycling. Хороший первый проход перед точечными `nxc`/`rpcclient`/
+`ldapsearch`, особенно когда `nxc` не установлен.
+
+## smbmap — энум прав на шарах (read/write по каждой папке)
+```bash
+smbmap -H <target> -r Users
+smbmap -H <target> -u guest -p '' -r Users --depth 10
+```
+В отличие от `smbclient -L` (только список шар), `smbmap` сразу
+показывает READ/WRITE-права текущего юзера на каждой шаре/подпапке —
+удобно найти, куда можно писать (webshell через шару, перехватываемую
+веб-сервером, или просто читать чужие файлы). `--depth` — глубина
+рекурсии при обходе структуры папок.
+
 ## smbclient
 ```bash
 smbclient -N -L <target>                      # список шар, null session
@@ -42,15 +61,35 @@ smbclient -U <user> //<target>/<share>
 
 ## RPC
 ```bash
+# анонимная/null-сессия — часто достаточно для энумерации юзеров
+rpcclient -U "" -N <target>
+rpcclient $> enumdomusers
+
 rpcclient -U "<DOMAIN>/<user>%<password>" <target>
 # внутри:
 #   setuserinfo2 <target_user> 23 "<new_password>"
 ```
+`-U "" -N` — пустой юзер, без запроса пароля (null session). Если
+`enumdomusers` отрабатывает анонимно — у вас уже есть список доменных
+юзеров без единого креда.
 
 ## LDAP
 ```bash
+# базовый энум с привязанной BASE DN
 ldapsearch -x -H ldap://<target> -b "dc=<domain>,dc=<tld>" > ldapsearch.txt
 grep 'description' ldapsearch.txt      # часто там пароли/подсказки
+
+# анонимный запрос rootDSE (-s base) — узнать naming context/версию ПО,
+# даже когда обычный bind запрещён
+ldapsearch -h <target> -x -s base
+
+# список всех юзеров объекта (anonymous bind, без указания BASE DN вручную)
+ldapsearch -h <target> -x -b "DC=<domain>,DC=<tld>" -s sub "(&(objectclass=user))" \
+  | grep sAMAccountName: | cut -f2 -d" "
+
+# найти конкретный атрибут политики паролей (например историю паролей)
+ldapsearch -h <target> -x -b "DC=<domain>,DC=<tld>" -s sub "*" \
+  | grep -m 1 -B 10 pwdHistoryLength
 ```
 
 ## BloodHound (сбор данных для графа атак AD)

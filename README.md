@@ -58,6 +58,14 @@ SimpleCTF, Root Me, Blueprint, Brooklyn 99, Anthem и др.).
 | Post-exploitation | `impacket-smbexec`/`wmiexec`, `evil-winrm`, `mimikatz`, GodPotato |
 | Privesc энум | `linpeas.sh`, `winPEAS`, GTFOBins |
 
+## Внешние справочники (не дублируются здесь целиком)
+- [Cr0wTom/OSCP-PWK-Repo](https://github.com/Cr0wTom/OSCP-PWK-Repo) — более
+  обширный публичный репозиторий заметок по OSCP/PWK, полезен как второй
+  источник, если в этом cheatsheet чего-то не хватает.
+- [GTFOBins](https://gtfobins.github.io/) — см. также 06-privesc/linux.md.
+- [PortSwigger SQLi Cheat Sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet) —
+  см. также 02-web/README.md.
+
 ## Deploy на GitHub Pages
 
 ```bash

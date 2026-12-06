@@ -131,6 +131,10 @@ find / -perm -o x -type d 2>/dev/null       # world-executable директор�
 find / -name perl*
 find / -name python*
 find / -name gcc*
+
+# принадлежность группе — файлы доступны всем членам нестандартной группы
+# (например "users"), в которую входит текущий юзер — проверить через `id`
+find / -type f -group users 2>/dev/null
 ```
 `find` часто сыплет ошибками доступа в stderr — почти всегда стоит
 добавлять `-type f 2>/dev/null` (или просто `2>/dev/null`) для чистого
@@ -251,8 +255,27 @@ Linux capabilities дают бинарнику конкретную привил
 ## 5. Writable-файлы, cron, PATH
 ```bash
 find / -writable 2>/dev/null | cut -d "/" -f 2,3 | grep -v proc | sort -u
-cat /etc/crontab
 ```
+
+Полный чек-лист того, что смотреть по cron (не только `/etc/crontab`):
+```bash
+cat /etc/crontab
+ls -la /etc/cron.d/
+ls -la /etc/cron.{hourly,daily,weekly,monthly}/
+crontab -l                           # cron текущего юзера
+crontab -u root -l 2>/dev/null       # cron root (сработает, только если
+                                      # уже есть права на чтение чужого crontab)
+find / -writable -path "*cron*" 2>/dev/null
+```
+Если ни один из файлов выше не показал ничего интересного (задание может
+быть настроено через systemd timer, `anacron`, или это cron другого юзера
+без прав на чтение) — запустить `pspy64`
+(https://github.com/DominicBreuker/pspy): он не читает конфиги, а
+**наблюдает за запускаемыми процессами в реальном времени** без нужды в
+root. Запустить и подождать минуту-две — команды, запускаемые от root по
+расписанию, будут видны в выводе с полным путём и аргументами, даже если
+само задание нигде "легально" не видно.
+
 Если в `/etc/crontab`/`cron.d` обнаружен job, запускающий скрипт, в
 который можно писать (или сам скрипт запускается относительным путём, и
 можно подложить свою версию раньше в `$PATH`) — это прямой privesc до

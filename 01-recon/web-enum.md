@@ -30,7 +30,16 @@ gobuster vhost -u http://<domain> \
 ```bash
 wpscan --url http://<target>
 wpscan --url http://<target>/blog -U admin -P /usr/share/wordlists/rockyou.txt
+
+# полный энум (уязвимости плагинов/тем, юзеры, config backups, db exports)
+# --api-token — с wpvulndb/WPScan для расшифровки CVE по найденным плагинам
+wpscan --url http://<target>/wordpress --enumerate vp,vt,u,cb,dbe \
+  --plugins-detection mixed --api-token <token>
 ```
+`vp` — уязвимые плагины, `vt` — уязвимые темы, `u` — юзеры, `cb` — config
+backups, `dbe` — db exports; `--plugins-detection mixed` — комбинировать
+пассивное (из HTML) и активное (перебор известных путей) обнаружение
+плагинов.
 
 ## Ручные проверки, которые реально сработали в практике
 - Параметр `?file=` → подозрение на LFI/RFI → проверить известные CVE для
