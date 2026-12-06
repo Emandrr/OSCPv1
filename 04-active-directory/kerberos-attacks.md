@@ -2,6 +2,16 @@
 
 # Kerberos Attacks
 
+## Подготовка списка юзеров (под нужный формат `-usersfile`)
+Если юзернеймы добыты enum-тулзой вида `kerbrute userenum` (вывод строками
+`VALID USERNAME: user@domain.loc`) — очистить до голых логинов перед тем,
+как скормить `impacket-GetNPUsers`/`GetUserSPNs`:
+```bash
+grep "VALID USERNAME" valid_users.txt | awk '{print $NF}' | sed 's/@<domain>//' > clean_users.txt
+```
+(Аналогичная очистка под вывод RID-brute (`nxc --rid-brute`) — в
+[01-recon/smb-enum.md](../01-recon/smb-enum.md).)
+
 ## AS-REP Roasting
 Работает для юзеров с отключённым Kerberos pre-authentication. Не требует
 пароля:

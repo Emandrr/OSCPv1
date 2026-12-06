@@ -57,6 +57,11 @@ RUSTICL_ENABLE=llvmpipe hashcat -m 13100 -D 1 hash.txt /usr/share/wordlists/rock
 ```bash
 john hash.txt --wordlist=/usr/share/wordlists/rockyou.txt
 john --format=netntlmv2 hash.txt --wordlist=rockyou.txt
+
+# --single — режим мутаций на основе самого хэш-файла (логин/GECOS-поля
+# из /etc/passwd-подобного формата) + встроенные правила, без внешнего
+# словаря — быстро проверяет "пароль = вариация логина"
+john --single --format=raw-md5 hash.txt
 ```
 
 ## PGP/GPG-ключ с паролем
